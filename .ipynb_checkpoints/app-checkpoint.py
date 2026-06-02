@@ -1,5 +1,5 @@
 import streamlit as st
-import pickle
+import joblib  # We use joblib instead of pickle now
 import numpy as np
 import pandas as pd
 
@@ -10,9 +10,10 @@ st.set_page_config(
     layout="wide"
 )
 
-# 2. Load Model and Scaler
-model = pickle.load(open("model.pkl", "rb"))
-scaler = pickle.load(open("scaler.pkl", "rb"))
+# 2. Load Model and Scaler using joblib
+model = joblib.load("model.joblib")
+scaler = joblib.load("scaler.joblib")
+
 
 # 3. App Title & Subtitle
 st.title("🏦 Credit Wise Loan Prediction System")
